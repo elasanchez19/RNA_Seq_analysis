@@ -7,6 +7,12 @@ data:
 factors:
   condition_levels: [Sham, SNI]
   sex_levels: [M, F]
+  
+filter:                               # edgeR::filterByExpr parameters
+  min_count: 10
+  min_total_count: 15
 
 paths:
   processed: data/processed
+  figures: results/figures
+  tables: results/tables

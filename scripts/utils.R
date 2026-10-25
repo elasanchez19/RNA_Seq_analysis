@@ -2,7 +2,7 @@
 
 
 load_config <- function(path = "config/config.yaml") yaml::read_yaml(path)
-ensure_dir <- funtion(...) dir.create(file.path(...), recursive = TRUE,showWarnings = FALSE)
+ensure_dir <- function(...) dir.create(file.path(...), recursive = TRUE, showWarnings = FALSE)
 
 pal_condition <- c(Sham = "#7f8c8d", SNI = "#d35400")
 
@@ -10,6 +10,18 @@ theme_repo <- function(base_size = 12) {
   theme_bw(base_size = base_size) + 
     theme(panel.grid.minor = element_blank(),
           strip.background = element_rect(fill = "grey92", colour = NA))
+}
+
+save_plot <- function(p, name, cfg, w = 6, h= 5) {
+  ensure_dir(cfg$paths$figures)
+  ggsave(file.path(cfg$paths$figures, paste0(name, ".png")), p, width = w, height = h, dpi = 30)
+  ggsave(file.path(cfg$paths$figures, paste0(name, ".pdf")), p, width = w, height = h)
+  invisible(p)
+}
+
+write_table <- function(df, name, cfg) {
+  ensure_dir(cfg$paths$tables)
+  write.csv(df, file.path(cfg$paths$tables, name), row.names = FALSE)
 }
 
 # ----- Counts lecture -----
